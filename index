@@ -357,27 +357,6 @@
                 gap: 12px;
             }
         }
-
-        .loading {
-            display: none;
-            text-align: center;
-            margin: 10px 0;
-        }
-
-        .spinner {
-            border: 3px solid #f3f3f3;
-            border-top: 3px solid #d4949e;
-            border-radius: 50%;
-            width: 20px;
-            height: 20px;
-            animation: spin 1s linear infinite;
-            margin: 0 auto;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
     </style>
 </head>
 <body>
@@ -393,12 +372,12 @@
 
            
             <div class="content">
-               
+                
                 <!-- Formulario -->
                 <div class="form-section">
-                    <div class="form-title"> CONFIRMA TU ASISTENCIA ✨</div>
+                    <div class="form-title">✨ CONFIRMA TU ASISTENCIA ✨</div>
                     
-                    <form id="attendanceForm">
+                    <form action="https://formspree.io/f/xblqlpeg" method="POST">
                         <div class="form-group">
                             <label for="nombre">¿Cuál es tu nombre?</label>
                             <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre aquí..." required>
@@ -418,20 +397,13 @@
                             </div>
                         </div>
 
-                        <div class="loading" id="loading">
-                            <div class="spinner"></div>
-                            <p style="margin-top: 10px; color: #d4949e;">Enviando...</p>
-                        </div>
-
                         <button type="submit" class="submit-btn">💕 CONFIRMAR 💕</button>
                     </form>
-
-                    <div class="success-message" id="successMessage">
-                        ✨ ¡Gracias! Tu confirmación ha sido enviada. 🎉
-                    </div>
                 </div>
 
-                
+                <p class="footer-text">
+                   Los esperamos
+                </p>
             </div>
         </div>
     </div>
@@ -447,53 +419,6 @@
                 };
                 reader.readAsDataURL(file);
             }
-        });
-
-        // Enviar formulario a Formspree
-        document.getElementById('attendanceForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-
-            const nombre = document.getElementById('nombre').value;
-            const asistencia = document.querySelector('input[name="asistencia"]:checked').value;
-
-            // Mostrar loading
-            document.getElementById('loading').style.display = 'block';
-
-            // Enviar a Formspree
-            fetch('https://formspree.io/f/xblqlpeg', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    nombre: nombre,
-                    asistencia: asistencia,
-                    _captcha: false
-                })
-            })
-            .then(response => {
-                document.getElementById('loading').style.display = 'none';
-                
-                if (response.ok) {
-                    // Mostrar mensaje de éxito
-                    document.getElementById('successMessage').style.display = 'block';
-                    document.getElementById('attendanceForm').style.display = 'none';
-                    
-                    // Limpiar formulario después de 3 segundos
-                    setTimeout(() => {
-                        document.getElementById('attendanceForm').reset();
-                        document.getElementById('attendanceForm').style.display = 'block';
-                        document.getElementById('successMessage').style.display = 'none';
-                    }, 3000);
-                } else {
-                    alert('Error al enviar. Por favor intenta de nuevo.');
-                }
-            })
-            .catch(error => {
-                document.getElementById('loading').style.display = 'none';
-                alert('Error de conexión. Por favor intenta de nuevo.');
-                console.error('Error:', error);
-            });
         });
     </script>
 </body>
